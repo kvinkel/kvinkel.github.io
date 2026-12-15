@@ -9,7 +9,6 @@
 
 html,
 body {
-  height: 100%;
   margin: 0;
   color-scheme: dark;
   scrollbar-color: green black;
@@ -66,9 +65,9 @@ canvas {
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 2px;
   padding: 2px;
-  box-sizing: border-box;
-  height: 100vh;
-  height: 100dvh;
+  /* Pinned 8px inside the window edges, so the border never sits on the very edge */
+  position: fixed;
+  inset: 8px;
   overflow: hidden;
   background-color: rgb(29, 209, 29);
   text-align: center;
