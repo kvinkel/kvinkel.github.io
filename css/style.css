@@ -1,9 +1,18 @@
+/* Base elements */
 * {
   background-color: black;
   color: rgb(29, 209, 29);
   font-family: Courier, 'Courier New', monospace;
   font-weight: bold;
   text-shadow: 0 0 2px greenyellow;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  color-scheme: dark;
+  scrollbar-color: green black;
 }
 
 img {
@@ -13,10 +22,11 @@ img {
 button {
   display: none;
   width: 180px;
-  padding: 20px 40px 20px 40px;
+  padding: 20px 40px;
   margin: 25px auto;
   border: solid green;
-  font-size: 20px;
+  /* clamp(min, preferred, max) size grows with window width but stays between min and max */
+  font-size: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
 }
 
 button:active {
@@ -45,8 +55,28 @@ canvas {
   width: 30%;
 }
 
-.content {
-  display: none;
+/* Layout */
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    'header header2'
+    'menu   main'
+    'menu   footer';
+  grid-template-columns: minmax(15rem, 1fr) 5fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 2px;
+  padding: 2px;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: rgb(29, 209, 29);
+  text-align: center;
+}
+
+.grid-container>div {
+  background-color: black;
+  font-size: clamp(1rem, 0.6rem + 1.5vw, 1.875rem);
 }
 
 .header {
@@ -59,13 +89,18 @@ canvas {
 
 .menu {
   grid-area: menu;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 25px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .main {
   grid-area: main;
   padding: 20px;
+  overflow-y: auto;
 }
 
 .footer {
@@ -73,25 +108,23 @@ canvas {
   padding: 10px;
 }
 
-.grid-container {
-  display: grid;
-  grid-template-areas:
-    'header header2'
-    'menu main'
-    'menu footer';
-  grid-template-columns: 1fr 5fr;
-  grid-template-rows: auto 1fr auto;
-  grid-gap: 2px;
-  padding: 2px;
-  background-color: rgb(29, 209, 29);
-  text-align: center;
-  min-height: 97vh;
-  overflow: auto;
+.external:hover {
+  animation: rotation 2s infinite linear;
 }
 
-.grid-container>div {
-  background-color: black;
-  font-size: 30px;
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content */
+.content {
+  display: none;
 }
 
 .projectHeader {
@@ -99,7 +132,7 @@ canvas {
 }
 
 .projectDetails {
-  font-size: 20px;
+  font-size: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
   color: white;
   text-shadow: none;
 }
@@ -112,7 +145,7 @@ canvas {
 }
 
 .sensorReadings {
-  font-size: 25px;
+  font-size: clamp(0.9375rem, 0.6rem + 1vw, 1.5625rem);
 }
 
 .noBullets {
@@ -136,26 +169,12 @@ canvas {
   text-shadow: none;
 }
 
-.external:hover {
-  animation: rotation 2s infinite linear;
-}
-
-@keyframes rotation {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 #formButton {
   margin: 0 auto;
 }
 
 #snake {
-  font-size: 20px;
+  font-size: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
 }
 
 /* Modal */
@@ -181,14 +200,17 @@ canvas {
 .close {
   color: #aaa;
   float: right;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: bold;
 }
 
-.close:hover, #openModalScoresBtn, #openModalSaveBtn {
+.close:hover,
+#openModalScoresBtn,
+#openModalSaveBtn {
   cursor: pointer;
 }
 
+/* Small screens: stacked layout and compact controls */
 @media only screen and (max-width: 800px) {
 
   img {
@@ -196,35 +218,47 @@ canvas {
     height: auto;
   }
 
+  .grid-container {
+    grid-template-areas:
+      'header header2'
+      'menu   menu'
+      'main   main'
+      'footer footer';
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .header {
+    padding-inline: 10px;
+  }
+
   button {
-    width: 100%;
-    padding: 10px 10px;
-    margin: 10px auto;
-    font-size: 10px;
+    width: auto;
+    padding: 8px 12px;
+    margin: 0;
+  }
+
+  .main {
+    padding: 12px;
   }
 
   .form {
     width: auto;
   }
 
-  .grid-container>div {
-    background-color: black;
-    font-size: 10px;
+  textarea {
+    width: auto !important;
   }
 
-  .projectDetails {
-    font-size: 10px;
-  }
-
-  .menu {
-    padding: 10px;
-  }
-
-  .sensorReadings {
-    font-size: 10px;
-  }
-
-  #formButton {
-    width: auto;
+  .modal-content {
+    width: 85%;
   }
 }
